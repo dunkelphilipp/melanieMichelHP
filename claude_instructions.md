@@ -6,7 +6,7 @@ sich an zwei Leserinnen: an **Melanie**, die hier mit Claude Code weiterbaut,
 und an **Claude Code selbst**, das dieses Dokument zu Beginn jeder Sitzung
 lesen soll.
 
-Stand: Oktober 2026 — zuletzt ergänzt bei der Übergabe.
+Stand: Dezember 2026 — zuletzt ergänzt: Kapitel „Angebote" in der Hochzeits-Ansicht.
 
 > **Übergabe:** Ab hier wird aus einem **anderen Claude-Konto** weitergebaut.
 > Dieses Konto kennt die bisherige Unterhaltung **nicht** — es kennt nur dieses
@@ -295,6 +295,23 @@ kennen:
 
 In der Vorlage war die Bewegung deshalb nie zu sehen.
 
+### 8. Kapitel „Angebote" in der Hochzeits-Ansicht
+
+Eigener Menüpunkt und eigenes Kapitel (`#angebote`) zwischen „Bilder" und dem
+Halbton-Band. Quelle ist Melanies **Preisliste Hochzeit 2027** (gültig ab
+1. Januar 2027).
+
+- Aufgelistet sind die vier Pakete Mini, Classic, Premium und Deluxe mit
+  Dauer, Anzahl Fotos und Beschreibung, **auf Melanies Wunsch ohne Preise**.
+  Nur der Satz am Anfang nennt den Einstiegspreis: „Hochzeitspakete ab
+  CHF 1200" (Paket Mini). Die übrigen Preise gehören nicht auf die Seite.
+- Zeilen statt vier Spalten, weil „Hochzeitsreportage" als ein Wort eine
+  schmale Spalte sprengt.
+- Die deutschen Beschreibungen stammen aus der Preisliste, die englischen sind
+  Übersetzungen davon.
+- Bei einer neuen Preisliste: `weddings.html` und `angebote.*` in
+  `js/i18n.weddings.js` anpassen, in beiden Sprachen.
+
 ---
 
 ## Aufbau der Dateien
@@ -487,7 +504,8 @@ Zitate erfinden, sondern die Stelle markieren und nachfragen.
 - Der Fokus kehrt nach dem Schliessen dorthin zurück, wo er herkam.
 - `prefers-reduced-motion` schaltet Bewegung ab, inklusive des animierten
   Hintergrunds.
-- Die Navigation ist unter 880 px über ein Menü erreichbar.
+- Die Navigation ist auf schmalen Geräten über ein Menü erreichbar: Business
+  unter 880 px, Hochzeiten unter 960 px (sechs Menüpunkte brauchen mehr Platz).
 
 ---
 
@@ -530,6 +548,11 @@ Claude Code liest dieses Dokument und kennt danach den Aufbau. Hilfreich ist:
   verwirft alle ungespeicherten Änderungen.
 
 ### Für Claude Code
+
+**Melanies Arbeitsweise (Dezember 2026):** Änderungen direkt in den Dateien
+umsetzen und nach `rework` übernehmen, statt erst Entwürfe zur Freigabe
+vorzulegen. So kann Melanie das Gesamtbild der Homepage beurteilen. Live geht
+weiterhin nur, was Philipp nach `main` übernimmt.
 
 Regeln für die Arbeit in diesem Repository:
 
@@ -660,6 +683,10 @@ img/portfolio/wedding/projects/<projektname>/
       von Melanie bestätigt und in `faq.a5` eingetragen (deutsch und englisch).
       Für die Business-Ansicht gibt es noch keine Zahl, dort steht weiterhin ein
       `TODO` in `faq.a4`.
+- [ ] **Preis in der FAQ klären**: `faq.a5` nennt „Zwei Stunden ab CHF 900", das
+      Kapitel „Angebote" beginnt bei CHF 1200 (3 Stunden). In der Preisliste
+      2027 gibt es kein 2-Stunden-Paket. Melanie entscheidet, ob die FAQ
+      angepasst wird.
 - [ ] **Lieferfristen** festlegen (`TODO` im Quelltext).
 - [ ] **Hintergrund-GIF ersetzen** — Prototyp mit fremdem Wasserzeichen.
 - [ ] **Impressum und Datenschutz** prüfen: beide sind nur auf Deutsch. Im

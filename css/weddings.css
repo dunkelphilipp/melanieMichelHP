@@ -201,7 +201,7 @@ nav.site-nav {
 
 .nav-links { display: none; gap: 1.75rem; }
 
-@media (min-width: 880px) {
+@media (min-width: 960px) {
     .nav-links { display: flex; }
 }
 
@@ -288,8 +288,9 @@ nav.site-nav {
     .nav-right > .nav-switch { display: none; }
 }
 
-/* Mobiles Menü — die Referenz blendet die Links unter 880px aus;
-   hier bleiben sie über einen Toggle erreichbar. */
+/* Mobiles Menü — die Referenz blendet die Links auf schmalen Geräten aus;
+   hier bleiben sie über einen Toggle erreichbar. Die Grenze liegt bei 960px:
+   Mit sechs Menüpunkten bricht die Kopfzeile darunter um, vor allem auf Englisch. */
 .nav-burger {
     display: inline-flex;
     flex-direction: column;
@@ -306,7 +307,7 @@ nav.site-nav {
     .nav-burger { cursor: pointer; }
 }
 
-@media (min-width: 880px) {
+@media (min-width: 960px) {
     .nav-burger { display: none; }
 }
 
@@ -331,7 +332,7 @@ nav.site-nav {
 
 .nav-mobile.is-open { display: block; }
 
-@media (min-width: 880px) {
+@media (min-width: 960px) {
     .nav-mobile, .nav-mobile.is-open { display: none; }
 }
 
@@ -571,6 +572,76 @@ h2 {
     flex-wrap: wrap;
     gap: .5rem 1.5rem;
     justify-content: space-between;
+}
+
+/* ---------- Angebote ----------
+   Zeilen statt vier Spalten: „Hochzeitsreportage" ist als ein Wort zu lang
+   für eine schmale Spalte und würde dort überlaufen. */
+.offers {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule);
+}
+
+.offer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .75rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 880px) {
+    .offer {
+        grid-template-columns: 1.1fr 1.4fr auto;
+        gap: 3rem;
+        align-items: baseline;
+        padding: 2rem 0;
+    }
+}
+
+.offer h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.offer__sub {
+    margin: .35rem 0 0;
+    font-size: .9rem;
+    color: var(--ink-soft);
+}
+
+.offer__text {
+    margin: 0;
+    max-width: 52ch;
+    font-size: .98rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink-soft);
+}
+
+.offer__facts {
+    margin: 0;
+    font-size: .85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Feste Breite, damit die Angaben aller Zeilen auf einer Linie beginnen */
+@media (min-width: 880px) {
+    .offer__facts { width: 11.5rem; }
+}
+
+.offers-note {
+    margin: 2rem 0 0;
+    max-width: 62ch;
+    font-size: .98rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink-soft);
 }
 
 /* ---------- Halbton-Band ---------- */
