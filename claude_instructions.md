@@ -549,6 +549,11 @@ Claude Code liest dieses Dokument und kennt danach den Aufbau. Hilfreich ist:
 
 ### Für Claude Code
 
+**Melanies Arbeitsweise (Dezember 2026):** Änderungen direkt in den Dateien
+umsetzen und nach `rework` übernehmen, statt erst Entwürfe zur Freigabe
+vorzulegen. So kann Melanie das Gesamtbild der Homepage beurteilen. Live geht
+weiterhin nur, was Philipp nach `main` übernimmt.
+
 Regeln für die Arbeit in diesem Repository:
 
 1. **Niemals nach `main` pushen oder mergen.** Siehe ganz oben. Bei einer
