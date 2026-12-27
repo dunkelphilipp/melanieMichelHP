@@ -15,7 +15,12 @@ Vorschau und keinen Zwischenschritt.
   Regel hinweisen.
 - Gearbeitet wird auf einem Feature-Branch, abgezweigt von `rework`:
   `git checkout rework && git checkout -b feature/name`
-- Fertige Arbeit wird nach `rework` gemerged, nie weiter.
+- **Nach `rework` erst mergen, wenn Melanie das Feature für abgeschlossen
+  erklärt.** Nach jeder Umsetzung fragen: „Ist das Feature abgeschlossen?" Nur
+  bei „Ja" mergen, sonst bleibt die Arbeit im Feature-Branch. Nie weiter als
+  bis `rework`.
+- Zu jeder Umsetzung eine Vorschaudatei in den Chat geben
+  (`tools/vorschau.py`, siehe Handbuch).
 
 ## Vor dem Arbeiten lesen — und danach nachführen
 
