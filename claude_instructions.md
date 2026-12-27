@@ -6,7 +6,7 @@ sich an zwei Leserinnen: an **Melanie**, die hier mit Claude Code weiterbaut,
 und an **Claude Code selbst**, das dieses Dokument zu Beginn jeder Sitzung
 lesen soll.
 
-Stand: Dezember 2026 — zuletzt ergänzt: Kapitel „Angebote" in der Hochzeits-Ansicht.
+Stand: Dezember 2026 — zuletzt ergänzt: Arbeitsweise und Vorschaudateien.
 
 > **Übergabe:** Ab hier wird aus einem **anderen Claude-Konto** weitergebaut.
 > Dieses Konto kennt die bisherige Unterhaltung **nicht** — es kennt nur dieses
@@ -137,8 +137,9 @@ git checkout -b feature/sprechender-name
 git push -u origin feature/sprechender-name
 ```
 
-Ist die Arbeit fertig und geprüft, wird der Feature-Branch nach `rework`
-gemerged:
+Nach jeder Umsetzung fragt Claude: **„Ist das Feature abgeschlossen?"** Erst
+wenn Melanie „Ja" sagt, wird der Feature-Branch nach `rework` gemerged. Bis
+dahin bleibt alles im Feature-Branch:
 
 ```bash
 git checkout rework
@@ -341,6 +342,7 @@ js/i18n.business.js   Texte der Business-Ansicht
 
 fonts/                Inter, selbst gehostet, plus die Lizenz (SIL OFL)
 img/                  alle Bilder
+tools/vorschau.py     baut Vorschaudateien für den Chat
 .github/workflows/static.yml   die Veröffentlichung nach main
 ```
 
@@ -509,9 +511,29 @@ Zitate erfinden, sondern die Stelle markieren und nachfragen.
 
 ---
 
+## Vorschau aus dem Chat
+
+Melanie möchte den Stand eines Branches ansehen, ohne im Terminal den Branch zu
+wechseln. Dieses Werkzeug baut je Seite **eine einzelne HTML-Datei**, in der
+Gestaltung, Skripte, Schriften und Bilder schon enthalten sind. Sie lässt sich
+per Doppelklick öffnen:
+
+```bash
+python3 tools/vorschau.py ZIELORDNER                  # Start, Hochzeiten, Business
+python3 tools/vorschau.py ZIELORDNER weddings.html    # nur eine Seite
+```
+
+- Die Dateien sind 6 bis 9 MB gross und gehören **nicht** ins Repository.
+- Links zwischen den Seiten funktionieren, wenn die Dateien unter ihrem
+  Originalnamen im selben Ordner liegen. Impressum und Datenschutz sind nicht
+  dabei.
+- Bilder, deren Pfad erst im Skript entsteht, findet das Werkzeug über
+  `data-full` und über `src: base + '...'` in `js/business.js`. Wer dieses
+  Muster ändert, muss `tools/vorschau.py` anpassen.
+
 ## Lokal anschauen
 
-Ein Doppelklick auf die HTML-Datei reicht **nicht** — die Schriften und die
+Ein Doppelklick auf die HTML-Datei im Repository reicht **nicht** — die Schriften und die
 Sprachdateien werden dann blockiert. Stattdessen im Projektordner:
 
 ```bash
@@ -550,8 +572,9 @@ Claude Code liest dieses Dokument und kennt danach den Aufbau. Hilfreich ist:
 ### Für Claude Code
 
 **Melanies Arbeitsweise (Dezember 2026):** Änderungen direkt in den Dateien
-umsetzen und nach `rework` übernehmen, statt erst Entwürfe zur Freigabe
-vorzulegen. So kann Melanie das Gesamtbild der Homepage beurteilen. Live geht
+umsetzen, auf dem Feature-Branch. Nach jeder Umsetzung eine Vorschaudatei in
+den Chat geben (siehe „Vorschau aus dem Chat") und fragen, ob das Feature
+abgeschlossen ist. Nach `rework` geht es nur nach einem „Ja". Live geht
 weiterhin nur, was Philipp nach `main` übernimmt.
 
 Regeln für die Arbeit in diesem Repository:
@@ -716,7 +739,7 @@ img/portfolio/wedding/projects/<projektname>/
 | | Melanie | Claude Code | Philipp |
 |---|---|---|---|
 | Feature-Branch anlegen, committen, pushen | ✅ | ✅ | ✅ |
-| Nach `rework` mergen | ✅ | ✅ | ✅ |
+| Nach `rework` mergen | ✅ | ✅ nur nach Melanies „Ja" | ✅ |
 | **Nach `main` mergen** | ❌ | ❌ | ✅ **nur von Hand** |
 
 Live geht etwas nur auf zwei Wegen: durch einen Push auf `main` oder durch
